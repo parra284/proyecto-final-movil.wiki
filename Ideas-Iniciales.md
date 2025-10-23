@@ -1,5 +1,5 @@
 # Vibely
-Una red social que...
+Vibely es una app de bienestar que combina meditación guiada, planificación ligera y una red social editorial al estilo Substack. En un solo flujo, el usuario realiza un mini-reset de 2–5 minutos (respiración o mindfulness), define sus 3 prioridades del día con un check-in de ánimo y luego lee o publica contenido de bienestar (notas, ensayos cortos, guías prácticas) organizado por creadores y temas. La comunidad se cuida con una interacción positiva por diseño (reacciones de gratitud, preguntas breves, moderación sencilla) y retos semanales que fomentan consistencia. Funciona con uso offline parcial, sin login obligatorio (progreso local y sincronización opcional) y con recordatorios no intrusivos que sostienen el hábito. Vibely reduce el ruido de las redes tradicionales: prioriza calma, foco y propósito mediante rituales diarios y un feed editorial curado, ofreciendo a creadores una vía simple para publicar, construir comunidad y, en fases futuras, monetizar de forma saludable.
 
 # App de outfits 
 Una aplicación móvil para crear outfits basados en las prendas actuales del usuario.
