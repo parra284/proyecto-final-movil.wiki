@@ -1,5 +1,6 @@
 # SUCCESS CRITERIA
 Definición: Condiciones medibles que indican que el proyecto cumple sus objetivos.
+
 Comportamiento esperado y criterios:
 - Activación rápida: 85% de nuevos usuarios completa el onboarding en menos de 3 minutos y añade al menos 1 widget.
 - Interacciones diarias: Mediana de 3 acciones registradas por día (agua, respiración, sueño, journal).
