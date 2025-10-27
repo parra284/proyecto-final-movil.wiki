@@ -21,6 +21,7 @@ Historias prioritarias (MVP):
 5.	Como usuario, quiero iniciar una respiración/meditación de 2–5 min guiada con animación y sonido.
 6.	Como usuario, quiero pedirle al asistente de IA que adapte mi plan cuando falto dos días seguidos.
 7.	Como usuario, quiero buscar y reservar una consulta breve con un profesional verificado.
+
 Historias “should”:
 - Ver un resumen semanal con rachas, logros y recomendaciones.
 - Recibir recordatorios inteligentes no intrusivos.
@@ -37,6 +38,7 @@ Funcionales:
 - Directorio de profesionales con perfiles, disponibilidad y reserva de citas.
 - Notificaciones para hábitos y recordatorios de citas.
 - Panel de progreso con rachas y resumen semanal.
+
 No funcionales:
 - Rendimiento perceptible ágil (tiempos de respuesta cortos y consistentes).
 - Seguridad de cuentas y datos personales con buenas prácticas de protección.
