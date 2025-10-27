@@ -12,6 +12,7 @@ Comportamiento esperado y criterios:
 
 # USER STORIES
 Propósito: Capturar necesidades desde la perspectiva del usuario final.
+
 Historias prioritarias (MVP):
 1.	Como usuario, quiero responder una encuesta breve para recibir un plan de 7 días con widgets iniciales.
 2.	Como usuario, quiero añadir, quitar y reordenar widgets en mi tablero para enfocarme en mis metas.
@@ -21,12 +22,13 @@ Historias prioritarias (MVP):
 6.	Como usuario, quiero pedirle al asistente de IA que adapte mi plan cuando falto dos días seguidos.
 7.	Como usuario, quiero buscar y reservar una consulta breve con un profesional verificado.
 Historias “should”:
-•	Ver un resumen semanal con rachas, logros y recomendaciones.
-•	Recibir recordatorios inteligentes no intrusivos.
-•	Escribir un journal con prompts diarios y, si deseo, compartirlo en un espacio seguro.
+- Ver un resumen semanal con rachas, logros y recomendaciones.
+- Recibir recordatorios inteligentes no intrusivos.
+- Escribir un journal con prompts diarios y, si deseo, compartirlo en un espacio seguro.
 
 # REQUIREMENTS
 Definición: Especificaciones que el sistema debe cumplir.
+
 Funcionales:
 - Autenticación simple (correo y opción de acceso con cuentas populares).
 - Gestión de widgets personales (agua, sueño, meditación, journal, enfoque).
@@ -53,19 +55,20 @@ Definición: Condiciones o límites que afectan el desarrollo y diseño.
 
 # RISKS
 Definición: Eventos o condiciones que podrían afectar negativamente el éxito del proyecto.
-•	Abandono por fricción inicial.
+- Abandono por fricción inicial.
 Mitigación: onboarding ≤ 3 minutos, widgets precargados y tablero listo al terminar.
-•	Expectativas altas con el asistente de IA.
+- Expectativas altas con el asistente de IA.
 Mitigación: mensajes claros de alcance, respuestas seguras y recomendaciones basadas en reglas cuando sea necesario.
-•	Preocupaciones de privacidad.
+- Preocupaciones de privacidad.
 Mitigación: consentimiento granular, controles para borrar/descargar datos y comunicación transparente.
-•	Baja oferta o no-show de profesionales.
+- Baja oferta o no-show de profesionales.
 Mitigación: verificación, calificaciones públicas y política de penalización/reembolso.
-•	Fatiga por notificaciones.
+- Fatiga por notificaciones.
 Mitigación: horario silencioso, frecuencia configurable y recordatorios inteligentes.
 
 # CLIENT–SERVER MODEL
 Descripción: La app móvil funciona como cliente ligero y se comunica con un servicio en la nube para autenticación, almacenamiento de progreso, recomendaciones del asistente y gestión de reservas con profesionales.
+
 Flujo típico:
 1.	El usuario abre la app y ve su tablero de widgets con datos recientes cargados desde la nube y desde cache local.
 2.	Al realizar una acción (por ejemplo, añadir agua), la app registra el evento localmente y lo sincroniza con el servidor.
