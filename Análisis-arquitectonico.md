@@ -1,7 +1,7 @@
 # InBio — Especificación (versión simple para GitHub)
 
 > **Objetivo:** Centralizar **todas** las facturas (electrónicas y físicas) en una sola app, reducir el uso de **papel térmico**, ayudar a organizar **finanzas personales**, y ofrecer **predicciones**, **recordatorios** y **recompensas verdes**.  
-> **IA:** `OPECITO` analiza tus facturas y da tips de ahorro.
+> **IA:** `PESITO` analiza tus facturas y da tips de ahorro.
 
 ---
 
@@ -29,7 +29,7 @@
 5. **Predicción de gastos:** ver una **proyección** de gasto por categoría para el próximo mes.  
 6. **Recordatorios:** configurar **avisos de pagos** (luz, arriendo, tarjeta).  
 7. **Puntos verdes proporcionales:** ganar **puntos según el monto** de e-facturas.  
-8. **OPECITO (IA):** recibir **tips de ahorro** y **alertas** de gastos inusuales.  
+8. **PESITO (IA):** recibir **tips de ahorro** y **alertas** de gastos inusuales.  
 9. **Exportación fiscal:** descargar datos para **declaración de renta** (CSV/Excel/PDF).
 
 ### Post-MVP
@@ -55,7 +55,7 @@
   - **QR** del comercio.  
 - **OCR/Parsing:** extraer fecha, emisor/NIT, subtotal, IVA, total, método de pago, categoría sugerida.  
 - **Clasificación automática:** etiqueta primaria/ secundaria; corrección manual que entrena el modelo.  
-- **OPECITO (IA):** chat contextual (gasto, objetivos, anomalías) en lenguaje simple.  
+- **PESITO (IA):** chat contextual (gasto, objetivos, anomalías) en lenguaje simple.  
 - **Dashboard & Analytics:** categorías, comercios, tendencias, presupuestos, proyecciones.  
 - **Recordatorios:** push/email, horarios silenciosos, frecuencia configurable.  
 - **Gamificación verde:** puntos por **monto** (no por cantidad), niveles y catálogo de canjes.  
@@ -92,7 +92,7 @@
 |---|---|
 | Fricción en registro | Onboarding por **QR**, tutorial de 20 s, datos demo opcionales |
 | OCR/ML impreciso | Reglas + modelo, verificación opcional, corrección simple que **entrena** |
-| Expectativas altas de IA | “Scope guardrails” en OPECITO, mensajes claros de **qué hace/no hace** |
+| Expectativas altas de IA | “Scope guardrails” en PESITO, mensajes claros de **qué hace/no hace** |
 | Privacidad/desconfianza | Consentimiento granular, cifrado, panel de privacidad (descarga/borrado) |
 | Comercios sin QR estándar | Plantillas flexibles, **correo** y **carga manual** como fallback |
 | Abuso de puntos | Antifraude: deduplicación, hash de archivo, límites por comercio/tiempo |
@@ -107,7 +107,7 @@
 2. Servicio de **parseo/OCR** normaliza y valida.  
 3. Se guarda en **DB** y se encola para **clasificación ML** y **puntos**.  
 4. App actualiza **dashboard** y **plantita** (progreso y puntos).  
-5. **OPECITO** genera insights (“vas 12% sobre presupuesto en Alimentación”).  
+5. **PESITO** genera insights (“vas 12% sobre presupuesto en Alimentación”).  
 6. **Recordatorios** se programan según reglas del usuario.
 
 **Endpoints (ejemplo):**
@@ -117,7 +117,7 @@
 - `POST /classify/feedback`  
 - `POST /reminders` · `GET /reminders`  
 - `GET /rewards/balance` · `POST /rewards/redeem`  
-- `POST /ai/opecito/query`
+- `POST /ai/pesito/query`
 
 ---
 
@@ -141,7 +141,7 @@
 
 ## 🗺️ Roadmap (8–10 semanas sugeridas)
 
-- **S1–S2 (MVP):** Onboarding QR · Ingesta e-facturas · OCR básico · Clasificación + Dashboard · OPECITO v1 · Recordatorios · Puntos base  
+- **S1–S2 (MVP):** Onboarding QR · Ingesta e-facturas · OCR básico · Clasificación + Dashboard · PESITO v1 · Recordatorios · Puntos base  
 - **S3–S4:** Mejoras OCR/ML · Exportación fiscal · Catálogo de canjes v1 · Impacto ambiental en dashboard  
 - **S5–S6:** Conexiones de correo guiadas · Compartición con contador · Antifraude ampliado  
 - **S7–S8:** Predicciones mejoradas · Recomendaciones personalizadas · Campañas con comercios
