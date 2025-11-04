@@ -1,11 +1,11 @@
-# InBio — Especificación (versión simple para GitHub)
+# InBio — Especificación 
 
 > **Objetivo:** Centralizar **todas** las facturas (electrónicas y físicas) en una sola app, reducir el uso de **papel térmico**, ayudar a organizar **finanzas personales**, y ofrecer **predicciones**, **recordatorios** y **recompensas verdes**.  
 > **IA:** `PESITO` analiza tus facturas y da tips de ahorro.
 
 ---
 
-## ✅ Success Criteria (cómo sabremos que vamos bien)
+## ✅ Success Criteria 
 
 - **Meta principal (NSM):** ≥ **85%** de compras registradas como **e-factura** en InBio por usuario/mes y **–70%** de papel térmico en 90 días.
 - **Onboarding rápido:** 8/10 completan registro en **< 1 min** escaneando **1 QR**.
@@ -19,7 +19,7 @@
 
 ---
 
-## 👤 User Stories (lo que el usuario quiere hacer)
+## 👤 User Stories 
 
 ### MVP (prioridad)
 1. **Onboarding por QR:** escanear un QR para registrarme sin formularios largos.  
@@ -44,8 +44,7 @@
 
 ---
 
-## 📋 Requirements (lo que la app debe tener)
-
+## 📋 Requirements 
 ### Funcionales
 - **Autenticación:** email + OTP; social opcional.  
 - **Lector QR:** para onboarding y para agregar facturas.  
