@@ -1,81 +1,158 @@
-# SUCCESS CRITERIA
-Definición: Condiciones medibles que indican que el proyecto cumple sus objetivos.
+# InBio — Especificación (versión simple para GitHub)
 
-Comportamiento esperado y criterios:
-- Activación rápida: 85% de nuevos usuarios completa el onboarding en menos de 3 minutos y añade al menos 1 widget.
-- Interacciones diarias: Mediana de 3 acciones registradas por día (agua, respiración, sueño, journal).
-- Meditaciones fluidas: 95% de las sesiones se inician en menos de 2 segundos desde el tap.
-- Fiabilidad: Disponibilidad mensual del servicio ≥ 99.5% y tasa de error de las operaciones < 1%.
-- Latencia percibida: Respuestas habituales visibles para el usuario en menos de 300 ms en el 95 percentil.
-- Marketplace efectivo: Al menos 5% de conversión a reserva entre quienes visitan 3 o más perfiles de profesionales.
-- North Star Metric: Rutinas completadas por usuario por semana (objetivo de crecimiento sostenido semana a semana).
+> **Objetivo:** Centralizar **todas** las facturas (electrónicas y físicas) en una sola app, reducir el uso de **papel térmico**, ayudar a organizar **finanzas personales**, y ofrecer **predicciones**, **recordatorios** y **recompensas verdes**.  
+> **IA:** `OPECITO` analiza tus facturas y da tips de ahorro.
 
-# USER STORIES
-Propósito: Capturar necesidades desde la perspectiva del usuario final.
+---
 
-Historias prioritarias (MVP):
-1.	Como usuario, quiero responder una encuesta breve para recibir un plan de 7 días con widgets iniciales.
-2.	Como usuario, quiero añadir, quitar y reordenar widgets en mi tablero para enfocarme en mis metas.
-3.	Como usuario, quiero registrar agua en un solo toque y ver mi progreso diario y mi racha.
-4.	Como usuario, quiero definir mi hora de dormir y marcar cuando me acuesto y me levanto.
-5.	Como usuario, quiero iniciar una respiración/meditación de 2–5 min guiada con animación y sonido.
-6.	Como usuario, quiero pedirle al asistente de IA que adapte mi plan cuando falto dos días seguidos.
-7.	Como usuario, quiero buscar y reservar una consulta breve con un profesional verificado.
+## ✅ Success Criteria (cómo sabremos que vamos bien)
 
-Historias “should”:
-- Ver un resumen semanal con rachas, logros y recomendaciones.
-- Recibir recordatorios inteligentes no intrusivos.
-- Escribir un journal con prompts diarios y, si deseo, compartirlo en un espacio seguro.
+- **Meta principal (NSM):** ≥ **85%** de compras registradas como **e-factura** en InBio por usuario/mes y **–70%** de papel térmico en 90 días.
+- **Onboarding rápido:** 8/10 completan registro en **< 1 min** escaneando **1 QR**.
+- **Ingesta automática:** 9/10 e-facturas llegan y quedan listas en **< 10 s (P95)**.
+- **OCR de físicas:** lectura de campos clave (fecha, NIT, total, IVA) en **~8 s (P95)**; alto recall.
+- **Clasificación:** **≥ 90%** de acierto en categoría primaria (comida, transporte, moda…).
+- **Predicciones:** error bajo (MAPE **≤ 15%**) en horizonte de 4 semanas para top-categorías.
+- **Recordatorios efectivos:** **≥ 30%** de pagos programados se realizan **antes** del vencimiento.
+- **Gamificación:** **≥ 40%** de usuarios activos usan y canjean puntos semanalmente.
+- **Fiabilidad:** disponibilidad **≥ 99.5%**; APIs lectura **P95 < 300 ms**.
 
-# REQUIREMENTS
-Definición: Especificaciones que el sistema debe cumplir.
+---
 
-Funcionales:
-- Autenticación simple (correo y opción de acceso con cuentas populares).
-- Gestión de widgets personales (agua, sueño, meditación, journal, enfoque).
-- Registro de acciones y progreso diario por widget.
-- Asistente de IA con sugerencias y capacidad de proponer ajustes al plan semanal.
-- Directorio de profesionales con perfiles, disponibilidad y reserva de citas.
-- Notificaciones para hábitos y recordatorios de citas.
-- Panel de progreso con rachas y resumen semanal.
+## 👤 User Stories (lo que el usuario quiere hacer)
 
-No funcionales:
-- Rendimiento perceptible ágil (tiempos de respuesta cortos y consistentes).
-- Seguridad de cuentas y datos personales con buenas prácticas de protección.
-- Disponibilidad alta y copias de seguridad periódicas.
-- Cumplimiento básico de privacidad (consentimiento, exportación y borrado de datos).
-- Accesibilidad: contraste, tamaños de fuente ajustables y navegación compatible con lectores de pantalla.
-- Experiencia sin conexión limitada: visualización del tablero reciente y registro de acciones para sincronizar luego.
+### MVP (prioridad)
+1. **Onboarding por QR:** escanear un QR para registrarme sin formularios largos.  
+2. **Auto-centralización:** que mis **e-facturas** se guarden solas y por **categoría/período**.  
+3. **Escaneo de físicas:** fotografiar factura física para digitalizar (no da puntos; solo análisis).  
+4. **Tablero financiero:** ver **gasto por categoría/comercio**, tendencias y comparativos.  
+5. **Predicción de gastos:** ver una **proyección** de gasto por categoría para el próximo mes.  
+6. **Recordatorios:** configurar **avisos de pagos** (luz, arriendo, tarjeta).  
+7. **Puntos verdes proporcionales:** ganar **puntos según el monto** de e-facturas.  
+8. **OPECITO (IA):** recibir **tips de ahorro** y **alertas** de gastos inusuales.  
+9. **Exportación fiscal:** descargar datos para **declaración de renta** (CSV/Excel/PDF).
 
-# CONSTRAINTS
-Definición: Condiciones o límites que afectan el desarrollo y diseño.
-- Tiempo: entrega de MVP en dos sprints (14 días).
-- Tecnología: aplicación móvil híbrida con un backend administrado (BaaS).
-- Presupuesto: uso de servicios escalables de bajo costo; pagos a través de un proveedor existente.
-- Alcance de lanzamiento: primero hábitos base (agua, sueño, meditación) y asistente; comunidad avanzada y sincronizaciones se postergan.
-- Privacidad: datos de bienestar tratados con consentimiento explícito y controles claros en la aplicación.
+### Post-MVP
+- Conectar **correo** para que las e-facturas lleguen solas (forwarding/alias).  
+- Corregir categorías y que la app **aprenda** (feedback loop).  
+- Ver **impacto ambiental** (papel/CO₂ evitado).  
+- Compartir acceso de **solo lectura** con contador.
 
-# RISKS
-Definición: Eventos o condiciones que podrían afectar negativamente el éxito del proyecto.
-- Abandono por fricción inicial.
-Mitigación: onboarding ≤ 3 minutos, widgets precargados y tablero listo al terminar.
-- Expectativas altas con el asistente de IA.
-Mitigación: mensajes claros de alcance, respuestas seguras y recomendaciones basadas en reglas cuando sea necesario.
-- Preocupaciones de privacidad.
-Mitigación: consentimiento granular, controles para borrar/descargar datos y comunicación transparente.
-- Baja oferta o no-show de profesionales.
-Mitigación: verificación, calificaciones públicas y política de penalización/reembolso.
-- Fatiga por notificaciones.
-Mitigación: horario silencioso, frecuencia configurable y recordatorios inteligentes.
+### Admin/Partners
+- Comercios emiten **QR estándar** para alta rápida de e-facturas.  
+- Admin ve **métricas** de ingesta, precisión, uptime y colas (OCR/ML).
 
-# CLIENT–SERVER MODEL
-Descripción: La app móvil funciona como cliente ligero y se comunica con un servicio en la nube para autenticación, almacenamiento de progreso, recomendaciones del asistente y gestión de reservas con profesionales.
+---
 
-Flujo típico:
-1.	El usuario abre la app y ve su tablero de widgets con datos recientes cargados desde la nube y desde cache local.
-2.	Al realizar una acción (por ejemplo, añadir agua), la app registra el evento localmente y lo sincroniza con el servidor.
-3.	Para meditar o respirar, la app inicia la sesión y al finalizar envía el resultado para actualizar rachas y el resumen semanal.
-4.	El asistente recibe una consulta del usuario, genera una respuesta y puede sugerir ajustes al plan que la app aplica tras confirmación.
-5.	En la sección de profesionales, la app obtiene perfiles, disponibilidad y permite reservar una cita; el proveedor de pagos confirma y notifica el resultado.
-6.	El servidor envía notificaciones (hábitos y recordatorios de citas) respetando la configuración del usuario.
+## 📋 Requirements (lo que la app debe tener)
+
+### Funcionales
+- **Autenticación:** email + OTP; social opcional.  
+- **Lector QR:** para onboarding y para agregar facturas.  
+- **Ingesta multipropósito:**  
+  - Reenvío por **correo** (alias `@inbio.app`).  
+  - Carga manual **PDF/imagen/XML**.  
+  - **QR** del comercio.  
+- **OCR/Parsing:** extraer fecha, emisor/NIT, subtotal, IVA, total, método de pago, categoría sugerida.  
+- **Clasificación automática:** etiqueta primaria/ secundaria; corrección manual que entrena el modelo.  
+- **OPECITO (IA):** chat contextual (gasto, objetivos, anomalías) en lenguaje simple.  
+- **Dashboard & Analytics:** categorías, comercios, tendencias, presupuestos, proyecciones.  
+- **Recordatorios:** push/email, horarios silenciosos, frecuencia configurable.  
+- **Gamificación verde:** puntos por **monto** (no por cantidad), niveles y catálogo de canjes.  
+- **Exportación:** CSV/Excel/PDF con filtros por período/categoría.  
+- **Compartición:** roles (propietario/solo lectura), revocación.
+
+### No funcionales
+- **Rendimiento:** APIs lectura **P95 < 300 ms**; OCR+parse **P95 < 8 s**.  
+- **Seguridad/Privacidad:** cifrado en tránsito y reposo; consentimiento explícito; descarga/borrado de datos; auditoría.  
+- **Disponibilidad:** **≥ 99.5%**; backups automáticos; RPO ≤ 15 min / RTO ≤ 1 h.  
+- **Accesibilidad:** contraste AA, textos ajustables, lector de pantalla, gestos simples.  
+- **Offline básico:** cola local de escaneos/ediciones y sincronización al reconectar.  
+- **Observabilidad:** métricas (ingesta, precisión, SLA), logs y alertas.
+
+---
+
+## ⏳ Constraints (límites)
+
+- **Tiempo:** MVP en **~14 días** (2 sprints).  
+- **Tecnología sugerida:**  
+  - **App:** Expo + React Native (TS), Expo Router, cámara/QR.  
+  - **Backend:** Node/TS (Nest/Fastify) o **BaaS** (Supabase/Firebase) + funciones serverless.  
+  - **OCR:** Tesseract mejorado / Vision API; **colas** (BullMQ/Cloud Tasks).  
+  - **ML:** modelo ligero + reglas; features por usuario en Postgres (JSONB).  
+- **Costo:** priorizar **PaaS/BaaS** de bajo costo y escalado automático.  
+- **Alcance inicial:** foco en **facturas** y **predicciones** (sin bancos al inicio).  
+- **Cumplimiento:** Términos/Privacidad claros; consentimiento granular; retención mínima de PII.
+
+---
+
+## ⚠️ Risks (riesgos + mitigación)
+
+| Riesgo | Mitigación |
+|---|---|
+| Fricción en registro | Onboarding por **QR**, tutorial de 20 s, datos demo opcionales |
+| OCR/ML impreciso | Reglas + modelo, verificación opcional, corrección simple que **entrena** |
+| Expectativas altas de IA | “Scope guardrails” en OPECITO, mensajes claros de **qué hace/no hace** |
+| Privacidad/desconfianza | Consentimiento granular, cifrado, panel de privacidad (descarga/borrado) |
+| Comercios sin QR estándar | Plantillas flexibles, **correo** y **carga manual** como fallback |
+| Abuso de puntos | Antifraude: deduplicación, hash de archivo, límites por comercio/tiempo |
+| Fatiga por notificaciones | Horario silencioso, **digest** semanal, IA ajusta frecuencia |
+
+---
+
+## 🔌 Client–Server Model (cómo se comunica)
+
+**Flujo e-factura (QR / correo / carga):**
+1. App envía payload/archivo al **API**.  
+2. Servicio de **parseo/OCR** normaliza y valida.  
+3. Se guarda en **DB** y se encola para **clasificación ML** y **puntos**.  
+4. App actualiza **dashboard** y **plantita** (progreso y puntos).  
+5. **OPECITO** genera insights (“vas 12% sobre presupuesto en Alimentación”).  
+6. **Recordatorios** se programan según reglas del usuario.
+
+**Endpoints (ejemplo):**
+- `POST /auth/otp` · `POST /auth/callback`  
+- `POST /ingest/qr` · `POST /ingest/upload` · `POST /ingest/email-webhook`  
+- `GET /invoices?filters` · `GET /analytics/summary` · `GET /analytics/forecast`  
+- `POST /classify/feedback`  
+- `POST /reminders` · `GET /reminders`  
+- `GET /rewards/balance` · `POST /rewards/redeem`  
+- `POST /ai/opecito/query`
+
+---
+
+## 🌱 Reglas de puntos (propuesta inicial)
+
+- Puntos calculados por **monto** (no número de facturas).  
+- Fórmula sugerida: `puntos = k * ln(1 + monto_COP)` (crecimiento sub-lineal para evitar trampas).  
+- **Solo e-facturas** suman puntos; **físicas** no (sirven para análisis).  
+- Bonos por **racha** de e-facturas (semana/mes).  
+- Antifraude: deduplicación (hash + metadatos), límites por comercio/tiempo.
+
+---
+
+## 🌍 Impacto ambiental (métricas)
+
+- **Papel térmico evitado** (m/rollos) por usuario/mes.  
+- **CO₂ estimado evitado** por no imprimir.  
+- **% mix digital:** e-factura vs factura física (queremos tendencia al alza en digital).  
+
+---
+
+## 🗺️ Roadmap (8–10 semanas sugeridas)
+
+- **S1–S2 (MVP):** Onboarding QR · Ingesta e-facturas · OCR básico · Clasificación + Dashboard · OPECITO v1 · Recordatorios · Puntos base  
+- **S3–S4:** Mejoras OCR/ML · Exportación fiscal · Catálogo de canjes v1 · Impacto ambiental en dashboard  
+- **S5–S6:** Conexiones de correo guiadas · Compartición con contador · Antifraude ampliado  
+- **S7–S8:** Predicciones mejoradas · Recomendaciones personalizadas · Campañas con comercios
+
+---
+
+## 📎 Notas rápidas de implementación (Expo/React Native)
+
+- **Módulos clave:** cámara/QR (expo-camera, expo-barcode-scanner), notificaciones (expo-notifications), archivos (expo-file-system), autenticación OTP, charts (recharts/victory).  
+- **Estados sensibles:** colas locales para offline, sincronización al volver a conectar.  
+- **Accesibilidad:** tamaños escalables, roles accesibles, foco correcto tras escanear.  
+
+---
 
