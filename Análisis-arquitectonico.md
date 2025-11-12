@@ -5,17 +5,103 @@
 
 ---
 
-## ✅ Success Criteria 
+## Success Criteria 
 
-- **Meta principal (NSM):** ≥ **85%** de compras registradas como **e-factura** en InBio por usuario/mes y **–70%** de papel térmico en 90 días.
-- **Onboarding rápido:** 8/10 completan registro en **< 1 min** escaneando **1 QR**.
-- **Ingesta automática:** 9/10 e-facturas llegan y quedan listas en **< 10 s (P95)**.
-- **OCR de físicas:** lectura de campos clave (fecha, NIT, total, IVA) en **~8 s (P95)**; alto recall.
-- **Clasificación:** **≥ 90%** de acierto en categoría primaria (comida, transporte, moda…).
-- **Predicciones:** error bajo (MAPE **≤ 15%**) en horizonte de 4 semanas para top-categorías.
-- **Recordatorios efectivos:** **≥ 30%** de pagos programados se realizan **antes** del vencimiento.
-- **Gamificación:** **≥ 40%** de usuarios activos usan y canjean puntos semanalmente.
-- **Fiabilidad:** disponibilidad **≥ 99.5%**; APIs lectura **P95 < 300 ms**.
+### Autenticación
+**Objetivo**: Permitir a los usuarios registrarse e ingresar de forma segura, rápida y confiable.
+
+- El usuario puede registrarse con correo y contraseña válidos.
+- El usuario puede iniciar sesión con sus credenciales o con Google.
+- El sistema valida contraseñas incorrectas y muestra mensajes de error claros.
+- Se almacena de forma segura la sesión (Supabase Auth).
+- Tiempo promedio de registro inferior a 1 minuto.
+
+### Dashboard
+**Objetivo**: Mostrar una visión clara y actualizada de las finanzas del día.
+
+- Muestra los gastos, ingresos y puntos del día actual.
+- Se actualiza automáticamente al registrar una nueva factura o gasto.
+- Permite agregar manualmente gastos o ingresos.
+- Indica correctamente si una factura es electrónica o manual en mínimo el 70% de los casos.
+- El botón de agregar funciona y abre el formulario de agregar correspondiente.
+- La interfaz presenta la información esencial de forma clara (máximo 5 elementos principales visibles).
+
+### Historial
+**Objetivo**: Permitir consultar facturas y transacciones anteriores de forma simple y ordenada.
+
+- Permite filtrar por tipo, categoría o fecha.
+- Las facturas electrónicas están claramente identificadas.
+- Los datos coinciden con el registro guardado en la base de datos.
+- Se puede visualizar, editar cada movimiento, o eliminarlo si es manual.
+- El desplazamiento funciona sin bloqueos.
+
+### Estadísticas
+**Objetivo**: Brindar análisis visual y predicciones útiles de los hábitos financieros del usuario.
+
+- Muestra correctamente los totales de ingresos, gastos y balance mensual.
+- Los gráficos reflejan datos reales de la base de datos.
+- Se actualizan automáticamente tras cada nuevo registro.
+- El impacto ecológico se calcula correctamente.
+
+### Predicciones y recordatorios
+**Objetivo**: Ofrecer predicciones y recordatorios con base en los datos del usuario, tanto manuales como automaticos.
+
+- Los recordatorios y predicciones se generan y muestran en tiempo real.
+- Usa los datos de las estadísticas para generar predicciones utiles.
+- Genera recordatorios automaticos con pagos repetitivos.
+- Permite la creación de recordatorios de manera manual.
+
+### Puntos
+
+**Objetivo**: Fomentar el uso de facturas electrónicas mediante recompensas.
+
+- Los puntos se otorgan solo al registrar facturas electrónicas válidas.
+- El puntaje se actualiza automáticamente con cada nueva factura.
+- Los niveles del usuario cambian correctamente según los umbrales definidos.
+- El historial de puntos ganados y canjeados es consultable.
+- El canje de recompensas descuenta puntos y registra la transacción.
+
+### Chatbot
+
+**Objetivo**: Ofrecer soporte financiero mediante conversación natural.
+
+- Responde correctamente preguntas básicas de finanzas personales.
+- Permite consultar el estado del usuario (gastos, puntos, metas).
+- Ofrece consejos financieros relevantes en mínimo el 60% de los casos.
+- La interfaz de chat es fluida y permite enviar y recibir mensajes sin errores.
+- Tiempo de respuesta promedio menor a 10 segundos en > 70% de los casos.
+
+### Conexión con facturas
+
+**Objetivo**: Detectar automáticamente facturas electrónicas y diferenciarlas de facturas manuales.
+
+- Puede leer archivos PDF o XML subidos manualmente.
+- Identifica correctamente facturas electrónicas mediante detección de CUFE, NIT o formato DIAN.
+- Extrae monto, fecha y comercio con precisión superior al 80%.
+- Detecta automáticamente nuevas facturas al conectar el correo.
+- Registra las facturas sin duplicados.
+- Procesamiento promedio por factura inferior a 30 segundos en el 80% de los casos.
+
+### Configuración
+
+**Objetivo**: Permitir la personalización y el control metas del usuario.
+
+- El usuario puede editar su nombre, foto y metas financieras.
+- Permite activar o desactivar recordatorios y conexión con correo.
+- Las preferencias se guardan y mantienen después de cerrar la app.
+- Los cambios de moneda o país afectan todos los cálculos.
+- Cumple con las buenas prácticas de privacidad y protección de datos.
+- Permite modo claro y oscuro.
+
+### Rendimiento y experiencia de usuario
+
+**Objetivo**: Garantizar una experiencia fluida, rápida y confiable.
+
+- Tiempo de carga inicial menor a 10 segundos.
+- Navegación entre pestañas menor a 1 segundo.
+- No más de un error crítico por cada 100 sesiones.
+- Interfaz accesible, con texto legible y soporte para modo oscuro.
+- Funcionalidad offline básica disponible para historial y puntos.
 
 ---
 
