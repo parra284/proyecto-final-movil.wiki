@@ -3,6 +3,8 @@
 > **Objetivo:** Centralizar **todas** las facturas (electrónicas y físicas) en una sola app, reducir el uso de **papel térmico**, ayudar a organizar **finanzas personales**, y ofrecer **predicciones**, **recordatorios** y **recompensas verdes**.  
 > **IA:** `PESITO` analiza tus facturas y da tips de ahorro.
 
+Figma: https://www.figma.com/make/tQGUC20DmAsd0Wcd2sJA6u/Koins-Mobile-Finance-App?node-id=0-1&t=3QTqr5oLhLdPVYaK-1
+
 ---
 
 ## Success Criteria 
