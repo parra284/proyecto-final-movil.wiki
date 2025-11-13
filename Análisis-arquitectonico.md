@@ -107,139 +107,113 @@ Figma: https://www.figma.com/make/tQGUC20DmAsd0Wcd2sJA6u/Koins-Mobile-Finance-Ap
 
 ---
 
-## 👤 User Stories 
+## Historias de Usuario
 
-### MVP (prioridad)
-1. **Onboarding por QR:** escanear un QR para registrarme sin formularios largos.  
-2. **Auto-centralización:** que mis **e-facturas** se guarden solas y por **categoría/período**.  
-3. **Escaneo de físicas:** fotografiar factura física para digitalizar (no da puntos; solo análisis).  
-4. **Tablero financiero:** ver **gasto por categoría/comercio**, tendencias y comparativos.  
-5. **Predicción de gastos:** ver una **proyección** de gasto por categoría para el próximo mes.  
-6. **Recordatorios:** configurar **avisos de pagos** (luz, arriendo, tarjeta).  
-7. **Puntos verdes proporcionales:** ganar **puntos según el monto** de e-facturas.  
-8. **PESITO (IA):** recibir **tips de ahorro** y **alertas** de gastos inusuales.  
-9. **Exportación fiscal:** descargar datos para **declaración de renta** (CSV/Excel/PDF).
+### Autenticación
+- Como usuario, quiero registrarme con mi correo y contraseña para acceder a mi cuenta de manera segura.
+- Como usuario, quiero iniciar sesión con Google para no tener que recordar una contraseña adicional.
+- Como usuario, quiero recibir mensajes claros si ingreso credenciales incorrectas.
+- Como usuario, quiero mantener mi sesión activa sin tener que iniciar sesión constantemente.
 
-### Post-MVP
-- Conectar **correo** para que las e-facturas lleguen solas (forwarding/alias).  
-- Corregir categorías y que la app **aprenda** (feedback loop).  
-- Ver **impacto ambiental** (papel/CO₂ evitado).  
-- Compartir acceso de **solo lectura** con contador.
+### Dashboard
+- Como usuario, quiero ver mis gastos, ingresos y puntos del día actual.
+- Como usuario, quiero que los datos se actualicen automáticamente al registrar nuevas facturas.
+- Como usuario, quiero agregar manualmente gastos o ingresos desde el panel principal.
+- Como usuario, quiero identificar fácilmente si una factura es electrónica o manual.
+- Como usuario, quiero que la información esencial esté visible y sea fácil de entender.
 
-### Admin/Partners
-- Comercios emiten **QR estándar** para alta rápida de e-facturas.  
-- Admin ve **métricas** de ingesta, precisión, uptime y colas (OCR/ML).
+### Historial
+- Como usuario, quiero consultar mis facturas y transacciones anteriores.
+- Como usuario, quiero filtrar los registros por tipo, categoría o fecha.
+- Como usuario, quiero visualizar, editar o eliminar mis registros manuales.
+- Como usuario, quiero que el desplazamiento sea fluido y sin bloqueos.
+
+### Estadísticas
+- Como usuario, quiero ver totales de ingresos, gastos y balance mensual.
+- Como usuario, quiero visualizar gráficos claros basados en mis datos reales.
+- Como usuario, quiero que las estadísticas se actualicen automáticamente con cada nuevo registro.
+- Como usuario, quiero conocer mi impacto ecológico.
+
+### Predicciones y Recordatorios
+- Como usuario, quiero recibir recordatorios automáticos de pagos recurrentes.
+- Como usuario, quiero crear mis propios recordatorios manuales.
+- Como usuario, quiero ver predicciones útiles basadas en mis hábitos financieros.
+
+### Puntos
+- Como usuario, quiero ganar puntos al registrar facturas electrónicas válidas.
+- Como usuario, quiero ver mi puntaje y niveles actualizados automáticamente.
+- Como usuario, quiero consultar mi historial de puntos ganados y canjeados.
+- Como usuario, quiero canjear recompensas y ver el descuento aplicado en mis puntos.
+
+### Chatbot
+- Como usuario, quiero hacer preguntas sobre mis finanzas y recibir respuestas claras.
+- Como usuario, quiero consultar mi estado financiero a través del chat.
+- Como usuario, quiero recibir consejos financieros relevantes.
+- Como usuario, quiero que el chat funcione de forma fluida y rápida.
+
+### Conexión con Facturas
+- Como usuario, quiero subir archivos PDF o XML para detectar facturas electrónicas.
+- Como usuario, quiero que el sistema identifique automáticamente los datos clave de mis facturas.
+- Como usuario, quiero que las facturas se registren sin duplicados.
+- Como usuario, quiero conectar mi correo para que se detecten nuevas facturas automáticamente.
+
+### Configuración
+- Como usuario, quiero editar mi nombre, foto y metas financieras.
+- Como usuario, quiero configurar recordatorios y conexión con correo.
+- Como usuario, quiero cambiar moneda o país y ver los cálculos actualizados.
+- Como usuario, quiero usar modo claro u oscuro.
+- Como usuario, quiero mantener mis preferencias guardadas tras cerrar sesión.
+
+### Rendimiento y Experiencia de Usuario
+- Como usuario, quiero que la app cargue rápido y funcione sin errores.
+- Como usuario, quiero navegar entre secciones sin demoras.
+- Como usuario, quiero una interfaz accesible y con texto legible.
+- Como usuario, quiero poder usar ciertas funciones básicas incluso sin conexión.
 
 ---
 
-## 📋 Requirements 
+## Requerimientos
+
 ### Funcionales
-- **Autenticación:** email + OTP; social opcional.  
-- **Lector QR:** para onboarding y para agregar facturas.  
-- **Ingesta multipropósito:**  
-  - Reenvío por **correo** (alias `@inbio.app`).  
-  - Carga manual **PDF/imagen/XML**.  
-  - **QR** del comercio.  
-- **OCR/Parsing:** extraer fecha, emisor/NIT, subtotal, IVA, total, método de pago, categoría sugerida.  
-- **Clasificación automática:** etiqueta primaria/ secundaria; corrección manual que entrena el modelo.  
-- **PESITO (IA):** chat contextual (gasto, objetivos, anomalías) en lenguaje simple.  
-- **Dashboard & Analytics:** categorías, comercios, tendencias, presupuestos, proyecciones.  
-- **Recordatorios:** push/email, horarios silenciosos, frecuencia configurable.  
-- **Gamificación verde:** puntos por **monto** (no por cantidad), niveles y catálogo de canjes.  
-- **Exportación:** CSV/Excel/PDF con filtros por período/categoría.  
-- **Compartición:** roles (propietario/solo lectura), revocación.
+1. Sistema de autenticación con correo, contraseña y Google.
+2. Dashboard con actualización automática y botón de agregar registros.
+3. Historial filtrable y editable.
+4. Estadísticas con gráficos y cálculo ecológico.
+5. Sistema de recordatorios y predicciones.
+6. Módulo de puntos con niveles y canje de recompensas.
+7. Chatbot con consultas financieras y estado del usuario.
+8. Conexión con correo y lectura de facturas electrónicas (PDF/XML).
+9. Configuración de usuario con personalización y modo oscuro.
+10. Funcionalidad offline para historial y puntos.
 
-### No funcionales
-- **Rendimiento:** APIs lectura **P95 < 300 ms**; OCR+parse **P95 < 8 s**.  
-- **Seguridad/Privacidad:** cifrado en tránsito y reposo; consentimiento explícito; descarga/borrado de datos; auditoría.  
-- **Disponibilidad:** **≥ 99.5%**; backups automáticos; RPO ≤ 15 min / RTO ≤ 1 h.  
-- **Accesibilidad:** contraste AA, textos ajustables, lector de pantalla, gestos simples.  
-- **Offline básico:** cola local de escaneos/ediciones y sincronización al reconectar.  
-- **Observabilidad:** métricas (ingesta, precisión, SLA), logs y alertas.
+### No Funcionales
+1. Tiempo de carga inicial menor a 10 segundos.
+2. Navegación entre pestañas menor a 1 segundo.
+3. Seguridad de sesiones mediante Supabase Auth.
+4. Procesamiento de facturas en menos de 30 segundos.
+5. Tasa de error crítico menor a 1 por cada 100 sesiones.
+6. Almacenamiento seguro y cumplimiento de privacidad de datos.
 
 ---
 
-## ⏳ Constraints (límites)
+## Riesgos
 
-- **Tiempo:** MVP en **~14 días** (2 sprints).  
-- **Tecnología sugerida:**  
-  - **App:** Expo + React Native (TS), Expo Router, cámara/QR.  
-  - **Backend:** Node/TS (Nest/Fastify) o **BaaS** (Supabase/Firebase) + funciones serverless.  
-  - **OCR:** Tesseract mejorado / Vision API; **colas** (BullMQ/Cloud Tasks).  
-  - **ML:** modelo ligero + reglas; features por usuario en Postgres (JSONB).  
-- **Costo:** priorizar **PaaS/BaaS** de bajo costo y escalado automático.  
-- **Alcance inicial:** foco en **facturas** y **predicciones** (sin bancos al inicio).  
-- **Cumplimiento:** Términos/Privacidad claros; consentimiento granular; retención mínima de PII.
+1. **Fallas en detección de facturas electrónicas**: errores al leer o clasificar facturas pueden afectar el sistema de puntos.
+2. **Problemas de integración con correo electrónico**: podría impedir la detección automática de nuevas facturas.
+3. **Latencia del servidor o base de datos**: puede afectar la actualización en tiempo real del dashboard y las estadísticas.
+4. **Errores de autenticación**: fallas en Supabase Auth o en OAuth de Google podrían bloquear el acceso de usuarios.
+5. **Inexactitud en las predicciones financieras**: podría reducir la confianza del usuario.
+6. **Problemas de compatibilidad en dispositivos móviles antiguos**: degradación del rendimiento.
+7. **Pérdida de datos locales en modo offline**: riesgo si no se implementa una correcta sincronización.
 
 ---
 
-## ⚠️ Risks (riesgos + mitigación)
+## Limitaciones
 
-| Riesgo | Mitigación |
-|---|---|
-| Fricción en registro | Onboarding por **QR**, tutorial de 20 s, datos demo opcionales |
-| OCR/ML impreciso | Reglas + modelo, verificación opcional, corrección simple que **entrena** |
-| Expectativas altas de IA | “Scope guardrails” en PESITO, mensajes claros de **qué hace/no hace** |
-| Privacidad/desconfianza | Consentimiento granular, cifrado, panel de privacidad (descarga/borrado) |
-| Comercios sin QR estándar | Plantillas flexibles, **correo** y **carga manual** como fallback |
-| Abuso de puntos | Antifraude: deduplicación, hash de archivo, límites por comercio/tiempo |
-| Fatiga por notificaciones | Horario silencioso, **digest** semanal, IA ajusta frecuencia |
-
----
-
-## 🔌 Client–Server Model (cómo se comunica)
-
-**Flujo e-factura (QR / correo / carga):**
-1. App envía payload/archivo al **API**.  
-2. Servicio de **parseo/OCR** normaliza y valida.  
-3. Se guarda en **DB** y se encola para **clasificación ML** y **puntos**.  
-4. App actualiza **dashboard** y **plantita** (progreso y puntos).  
-5. **PESITO** genera insights (“vas 12% sobre presupuesto en Alimentación”).  
-6. **Recordatorios** se programan según reglas del usuario.
-
-**Endpoints (ejemplo):**
-- `POST /auth/otp` · `POST /auth/callback`  
-- `POST /ingest/qr` · `POST /ingest/upload` · `POST /ingest/email-webhook`  
-- `GET /invoices?filters` · `GET /analytics/summary` · `GET /analytics/forecast`  
-- `POST /classify/feedback`  
-- `POST /reminders` · `GET /reminders`  
-- `GET /rewards/balance` · `POST /rewards/redeem`  
-- `POST /ai/pesito/query`
-
----
-
-## 🌱 Reglas de puntos (propuesta inicial)
-
-- Puntos calculados por **monto** (no número de facturas).  
-- Fórmula sugerida: `puntos = k * ln(1 + monto_COP)` (crecimiento sub-lineal para evitar trampas).  
-- **Solo e-facturas** suman puntos; **físicas** no (sirven para análisis).  
-- Bonos por **racha** de e-facturas (semana/mes).  
-- Antifraude: deduplicación (hash + metadatos), límites por comercio/tiempo.
-
----
-
-## 🌍 Impacto ambiental (métricas)
-
-- **Papel térmico evitado** (m/rollos) por usuario/mes.  
-- **CO₂ estimado evitado** por no imprimir.  
-- **% mix digital:** e-factura vs factura física (queremos tendencia al alza en digital).  
-
----
-
-## 🗺️ Roadmap (8–10 semanas sugeridas)
-
-- **S1–S2 (MVP):** Onboarding QR · Ingesta e-facturas · OCR básico · Clasificación + Dashboard · PESITO v1 · Recordatorios · Puntos base  
-- **S3–S4:** Mejoras OCR/ML · Exportación fiscal · Catálogo de canjes v1 · Impacto ambiental en dashboard  
-- **S5–S6:** Conexiones de correo guiadas · Compartición con contador · Antifraude ampliado  
-- **S7–S8:** Predicciones mejoradas · Recomendaciones personalizadas · Campañas con comercios
-
----
-
-## 📎 Notas rápidas de implementación (Expo/React Native)
-
-- **Módulos clave:** cámara/QR (expo-camera, expo-barcode-scanner), notificaciones (expo-notifications), archivos (expo-file-system), autenticación OTP, charts (recharts/victory).  
-- **Estados sensibles:** colas locales para offline, sincronización al volver a conectar.  
-- **Accesibilidad:** tamaños escalables, roles accesibles, foco correcto tras escanear.  
-
----
-
+1. La precisión en la detección de facturas depende del formato del documento y la calidad del archivo.
+2. Las predicciones financieras se basan únicamente en los datos disponibles del usuario.
+3. La conexión con correo solo es posible en servicios compatibles.
+4. La funcionalidad offline será parcial (historial y puntos).
+5. El sistema no garantiza soporte instantáneo en el chatbot, solo respuestas automatizadas.
+6. Las recompensas del sistema de puntos dependen del catálogo configurado.
+7. Los cálculos ecológicos son estimaciones, no mediciones exactas.
